@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Les met Wes | Digitale Instructiemap</title>
+  <style>
+    :root {
+      --wes-blue: #1a73c5;
+      --wes-dark: #104d87;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --accent: #f59e0b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Header met jouw logo */
+    header {
+      background: var(--wes-blue);
+      color: white;
+      padding: 1.25rem 1rem 2rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    header img {
+      max-width: 260px;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto 0.5rem;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    /* Zoekbalk */
+    .search-wrap {
+      max-width: 720px;
+      margin: -1.35rem auto 1.5rem;
+      padding: 0 1rem;
+    }
+
+    #search {
+      width: 100%;
+      padding: 0.85rem 1.2rem;
+      font-size: 1rem;
+      border: none;
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+      outline: none;
+    }
+
+    /* Hoofdcontainer */
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 1rem 3rem;
+    }
+
+    /* Snelle CBR-checklist */
+    .cbr-box {
+      background: #fffbeb;
+      border-left: 5px solid var(--accent);
+      padding: 1rem 1.25rem;
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+
+    .cbr-box h2 { font-size: 1rem; margin-bottom: 0.4rem; color: #92400e; }
+    .cbr-box ul { padding-left: 1.25rem; font-size: 0.92rem; color: #78350f; }
+
+    /* Categorie-grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      border-top: 4px solid var(--wes-blue);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      color: var(--wes-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .badge {
+      background: #e0effe;
+      color: var(--wes-dark);
+      font-size: 0.72rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .card li {
+      font-size: 0.92rem;
+      padding: 0.45rem 0.6rem;
+      background: var(--bg);
+      border-radius: 8px;
+    }
+
+    .card li strong { color: var(--text); }
+    .card li span { display: block; font-size: 0.82rem; color: var(--muted); }
+
+    .btn-pdf {
+      margin-top: auto;
+      display: inline-block;
+      text-align: center;
+      background: var(--wes-blue);
+      color: white;
+      text-decoration: none;
+      padding: 0.55rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .btn-pdf:hover { background: var(--wes-dark); }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="Les-met-wes-youtubelogo.png" alt="Les met Wes logo" />
+    <p>Digitale instructiemap Rijbewijs B — NXXT Zwolle</p>
+  </header>
+
+  <div class="search-wrap">
+    <input type="text" id="search" placeholder="Zoek een onderwerp (bijv. dode hoek, rotonde, hellingproef)..." />
+  </div>
+
+  <main>
+    <section class="cbr-box">
+      <h2>Zeg... heb jij op CBR.nl al geregeld?</h2>
+      <ul>
+        <li>1. Afspraak maken voor je theorie-examen</li>
+        <li>2. Gezondheidsverklaring indienen</li>
+        <li>3. Rijschool machtigen (NXXT Wesley Landaal)</li>
+      </ul>
+    </section>
+
+    <section class="grid" id="cards">
+
+      <article class="card">
+        <h3>Spiegels & Kijktechniek <span class="badge">p. 2–5</span></h3>
+        <ul>
+          <li><strong>Spiegels afstellen</strong><span>Buitenspiegels: horizon op 1/4e van de bovenkant.</span></li>
+          <li><strong>Dode hoeken</strong><span>Let op de A-, B- en C-stijl en de hoek naast je auto.</span></li>
+          <li><strong>Vooruit kijken</strong><span>Minstens 200 m vooruit + spiegelen om de 4–5 sec.</span></li>
+        </ul>
+        <a class="btn-pdf" href="instructiemap.pdf#page=3" target="_blank">Open in PDF (p. 3)</a>
+      </article>
+
+      <article class="card">
+        <h3>Voorrang <span class="badge">p. 6–23</span></h3>
+        <ul>
+          <li><strong>Gelijkwaardig kruispunt</strong><span>Bestuurders van rechts voorrang. Kijk: Links–Voor–Rechts.</span></li>
+          <li><strong>Zijstraat links / rechts</strong><span>Links: L–V–L | Rechts: R–V–R.</span></li>
+          <li><strong>Ongelijkwaardig</strong><span>Let op borden, haaientanden, fietsers & voetgangers.</span></li>
+          <li><strong>Gescheiden rijbaan & drempels</strong><span>In etappes oversteken als middenstuk breed genoeg is.</span></li>
+          <li><strong>Afbuigende voorrangsweg</strong><span>Geen opdracht? Weg volgen met richtingaanwijzer aan.</span></li>
+        </ul>
+        <a class="btn-pdf" href="instructiemap.pdf#page=7" target="_blank">Open in PDF (p. 7)</a>
+      </article>
+
+      <article class="card">
+        <h3>Afslaan & Bochten <span class="badge">p. 24–39</span></h3>
+        <ul>
+          <li><strong>SRV-principe</strong><span>Spiegelen (binnen–voor–buiten–dode hoek) → Richting → Voorsorteren.</span></li>
+          <li><strong>Nacontrole</strong><span>Na het afslaan: linker- en rechterbuitenspiegel.</span></li>
+          <li><strong>Linksaf kruispunt</strong><span>Volledig: voor elkaar langs | Middenberm: om elkaar heen.</span></li>
+          <li><strong>Verkeerslichten</strong><span>Rond licht = met conflicten | Pijl = zonder conflicten.</span></li>
+          <li><strong>Bochten & versnelling</strong><span>Einde in voorruit (4/5/6), zijruit (3), haaks (2), overhaaks (1).</span></li>
+        </ul>
+        <a class="btn-pdf" href="instructiemap.pdf#page=25" target="_blank">Open in PDF (p. 25)</a>
+      </article>
+
+      <article class="card">
+        <h3>Rijstroken & Regels <span class="badge">p. 40–45</span></h3>
+        <ul>
+          <li><strong>Rijstroken bij afslaan</strong><span>1 of 2 rijstroken: blijf goed naast je waarnemen.</span></li>
+          <li><strong>V.O.P.'s</strong><span>Zebra: voetganger voorlaten | Kanalisatie: niet verplicht.</span></li>
+          <li><strong>Smalle doorgang</strong><span>Geen hindering? Doorrijden!</span></li>
+          <li><strong>Taal van de weg</strong><span>Bi-Be-Ko 50 | Bu-Be-Ko 80 | 60-zone | Altijd 2 sec. afstand.</span></li>
+        </ul>
+        <a class="btn-pdf" href="instructiemap.pdf#page=41" target="_blank">Open in PDF (p. 41)</a>
+      </article>
+
+      <article class="card">
+        <h3>Inhalen & Voorbijgaan <span class="badge">p. 46–52</span></h3>
+        <ul>
+          <li><strong>Auto inhalen</strong><span>2 sec. afstand als je niet inhaalt. Pas terug bij zicht in binnenspiegel.</span></li>
+          <li><strong>Fietser inhalen</strong><span>Minimaal 1,5 meter tussenruimte. Niet tripleren!</span></li>
+          <li><strong>Obstakel voorbijrijden</strong><span>Minimaal één deurlengte afstand houden.</span></li>
+          <li><strong>Inhalen verboden</strong><span>Onoverzichtelijk kruispunt, bocht, helling en bij een V.O.P.</span></li>
+        </ul>
+        <a class="btn-pdf" href="instructiemap.pdf#page=47" target="_blank">Open in PDF (p. 47)</a>
+      </article>
+
+      <article class="card">
+        <h3>Rotondes <span class="badge">p. 53–66</span></h3>
+        <ul>
+          <li><strong>Minirotondes</strong><span>Let goed op: fietsers IN de voorrang vs. UIT de voorrang.</span></li>
+          <li><strong>Turborotondes</strong><span>Let op pijlen op het wegdek en kies tijdig de juiste strook.</span></li>
+          <li><strong>3- en 4-delige rotondes</strong><span>1e (rechts), 2e (1e ANWB-paal), 3e (2e paal), 4e (3e paal).</span></li>
+        </ul>
+        <a class="btn-pdf" href="instructiemap.pdf#page=54" target="_blank">Open in PDF (p. 54)</a>
+      </article>
+
+      <article class="card">
+        <h3>Autowegen & Snelwegen <span class="badge">p. 67–75</span></h3>
+        <ul>
+          <li><strong>Invoegen</strong><span>Kijk vooruit, maak een plannetje, pas snelheid aan. RAW pas bij invoegen.</span></li>
+          <li><strong>Uitvoegen</strong><span>600 m rechts kiezen → 300 m RAW aan → meteen uitvoegen.</span></li>
+          <li><strong>Weefstrook & spitsstrook</strong><span>Duidelijk communiceren met RAW. Let op matrixborden.</span></li>
+          <li><strong>Tapers</strong><span>Bij negatieve én positieve taper: vaak veiliger op strook 2.</span></li>
+        </ul>
+        <a class="btn-pdf" href="instructiemap.pdf#page=68" target="_blank">Open in PDF (p. 68)</a>
+      </article>
+
+      <article class="card">
+        <h3>Situaties Zwolle <span class="badge">p. 76–82</span></h3>
+        <ul>
+          <li><strong>Lijnbaan – Harm Smeengekade</strong><span>Let op de busbaan en het fietspad bij oversteken/afslaan.</span></li>
+          <li><strong>Rotonde A28 – N337</strong><span>Hattem, Zwolle-Centrum en Meppel: rustig rijden & juiste strook.</span></li>
+        </ul>
+        <a class="btn-pdf" href="instructiemap.pdf#page=77" target="_blank">Open in PDF (p. 77)</a>
+      </article>
+
+      <article class="card">
+        <h3>Bijzondere verrichtingen <span class="badge">p. 83–95</span></h3>
+        <ul>
+          <li><strong>Hellingproef</strong><span>Flauw: voetrem | Steil: handrem + iets gas bij aangrijpingspunt.</span></li>
+          <li><strong>Recht & bocht achteruit</strong><span>3-seconden kijkprincipe. ±30 cm van de stoep, max. 6–7 km/u.</span></li>
+          <li><strong>Halve draai & steken</strong><span>Goed de ruimte benutten en continu om je heen kijken.</span></li>
+          <li><strong>In file parkeren</strong><span>Spiegel gelijk → achterbank gelijk (insturen) → 45° terugsturen.</span></li>
+          <li><strong>Inparkeren (vak)</strong><span>Vooruit: hoofd 1 vak ervoor | Achteruit: spiegel 2 vakken verder.</span></li>
+        </ul>
+        <a class="btn-pdf" href="instructiemap.pdf#page=84" target="_blank">Open in PDF (p. 84)</a>
+      </article>
+
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Les met Wes — Wesley Landaal (NXXT Zwolle) • Bron: Instructiemap Cat. B (dec. 2025)[cite: 1, 97]
+  </footer>
+
+  <script>
+    const search = document.getElementById('search');
+    const cards = document.querySelectorAll('.card');
+    search.addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase();
+      cards.forEach(card => {
+        card.style.display = card.innerText.toLowerCase().includes(q) ? 'flex' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>
