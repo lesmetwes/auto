@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Les met Wes | Digitale Instructiemap</title>
+  <title>Les met Wes | Digitale Instructiekaarten</title>
   <style>
     :root {
       --wes-blue: #1a73c5;
@@ -24,7 +24,6 @@
       line-height: 1.5;
     }
 
-    /* Header met jouw logo */
     header {
       background: var(--wes-blue);
       color: white;
@@ -34,19 +33,15 @@
     }
 
     header img {
-      max-width: 260px;
+      max-width: 240px;
       width: 100%;
       height: auto;
       display: block;
-      margin: 0 auto 0.5rem;
+      margin: 0 auto 0.4rem;
     }
 
-    header p {
-      font-size: 0.95rem;
-      opacity: 0.92;
-    }
+    header p { font-size: 0.95rem; opacity: 0.92; }
 
-    /* Zoekbalk */
     .search-wrap {
       max-width: 720px;
       margin: -1.35rem auto 1.5rem;
@@ -63,14 +58,12 @@
       outline: none;
     }
 
-    /* Hoofdcontainer */
     main {
       max-width: 1000px;
       margin: 0 auto;
       padding: 0 1rem 3rem;
     }
 
-    /* Snelle CBR-checklist */
     .cbr-box {
       background: #fffbeb;
       border-left: 5px solid var(--accent);
@@ -80,10 +73,9 @@
       box-shadow: 0 2px 6px rgba(0,0,0,0.04);
     }
 
-    .cbr-box h2 { font-size: 1rem; margin-bottom: 0.4rem; color: #92400e; }
+    .cbr-box h2 { font-size: 1rem; margin-bottom: 0.35rem; color: #92400e; }
     .cbr-box ul { padding-left: 1.25rem; font-size: 0.92rem; color: #78350f; }
 
-    /* Categorie-grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -92,21 +84,29 @@
 
     .card {
       background: var(--card);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 1.25rem;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
       border-top: 4px solid var(--wes-blue);
       display: flex;
       flex-direction: column;
-      gap: 0.6rem;
+      gap: 0.65rem;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
     }
 
     .card h3 {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       color: var(--wes-dark);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 0.5rem;
     }
 
     .badge {
@@ -116,40 +116,117 @@
       padding: 0.2rem 0.55rem;
       border-radius: 999px;
       font-weight: 600;
+      white-space: nowrap;
     }
 
     .card ul {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.4rem;
+      gap: 0.35rem;
+      font-size: 0.88rem;
+      color: var(--muted);
     }
 
-    .card li {
-      font-size: 0.92rem;
-      padding: 0.45rem 0.6rem;
-      background: var(--bg);
-      border-radius: 8px;
-    }
-
-    .card li strong { color: var(--text); }
-    .card li span { display: block; font-size: 0.82rem; color: var(--muted); }
-
-    .btn-pdf {
+    .btn-open {
       margin-top: auto;
-      display: inline-block;
-      text-align: center;
       background: var(--wes-blue);
       color: white;
-      text-decoration: none;
-      padding: 0.55rem 0.9rem;
+      border: none;
+      padding: 0.6rem 0.9rem;
       border-radius: 8px;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 600;
-      transition: background 0.2s;
+      cursor: pointer;
+      width: 100%;
     }
 
-    .btn-pdf:hover { background: var(--wes-dark); }
+    .btn-open:hover { background: var(--wes-dark); }
+
+    /* Ingebouwde Slide Viewer (Modal) */
+    .viewer {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.92);
+      display: none;
+      flex-direction: column;
+      z-index: 1000;
+      padding: 0.75rem;
+    }
+
+    .viewer.active { display: flex; }
+
+    .viewer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+      max-width: 900px;
+      width: 100%;
+      margin: 0 auto 0.5rem;
+      padding: 0.25rem 0.5rem;
+    }
+
+    .viewer-title { font-weight: 600; font-size: 1rem; }
+
+    .btn-close {
+      background: rgba(255,255,255,0.18);
+      color: white;
+      border: none;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .viewer-body {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .viewer-body img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+      background: white;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+
+    .viewer-nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 0.75rem;
+      color: white;
+    }
+
+    .viewer-nav button {
+      background: var(--wes-blue);
+      color: white;
+      border: none;
+      padding: 0.65rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .viewer-nav button:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .page-counter {
+      font-size: 0.9rem;
+      min-width: 75px;
+      text-align: center;
+    }
 
     footer {
       text-align: center;
@@ -163,7 +240,7 @@
 
   <header>
     <img src="Les-met-wes-youtubelogo.png" alt="Les met Wes logo" />
-    <p>Digitale instructiemap Rijbewijs B — NXXT Zwolle</p>
+    <p>Interactieve uitlegkaarten Rijbewijs B — Les Met Wes Zwolle</p>
   </header>
 
   <div class="search-wrap">
@@ -182,109 +259,128 @@
 
     <section class="grid" id="cards">
 
-      <article class="card">
-        <h3>Spiegels & Kijktechniek <span class="badge">p. 2–5</span></h3>
+      <article class="card" onclick="openDeck('Spiegels & Kijktechniek', 2, 5)">
+        <h3>Spiegels & Kijktechniek <span class="badge">4 kaarten</span></h3>
         <ul>
-          <li><strong>Spiegels afstellen</strong><span>Buitenspiegels: horizon op 1/4e van de bovenkant.</span></li>
-          <li><strong>Dode hoeken</strong><span>Let op de A-, B- en C-stijl en de hoek naast je auto.</span></li>
-          <li><strong>Vooruit kijken</strong><span>Minstens 200 m vooruit + spiegelen om de 4–5 sec.</span></li>
+          <li>• Afstellen van de spiegels (horizon 1/4e)</li>
+          <li>• Dode hoeken (A-, B- en C-stijl)</li>
+          <li>• 200 m vooruitkijken & scannen</li>
         </ul>
-        <a class="btn-pdf" href="instructiemap.pdf#page=3" target="_blank">Open in PDF (p. 3)</a>
+        <button class="btn-open">Bekijk uitleg</button>
       </article>
 
-      <article class="card">
-        <h3>Voorrang <span class="badge">p. 6–23</span></h3>
+      <article class="card" onclick="openDeck('Voorrang', 6, 23)">
+        <h3>Voorrang <span class="badge">18 kaarten</span></h3>
         <ul>
-          <li><strong>Gelijkwaardig kruispunt</strong><span>Bestuurders van rechts voorrang. Kijk: Links–Voor–Rechts.</span></li>
-          <li><strong>Zijstraat links / rechts</strong><span>Links: L–V–L | Rechts: R–V–R.</span></li>
-          <li><strong>Ongelijkwaardig</strong><span>Let op borden, haaientanden, fietsers & voetgangers.</span></li>
-          <li><strong>Gescheiden rijbaan & drempels</strong><span>In etappes oversteken als middenstuk breed genoeg is.</span></li>
-          <li><strong>Afbuigende voorrangsweg</strong><span>Geen opdracht? Weg volgen met richtingaanwijzer aan.</span></li>
+          <li>• Gelijkwaardige & ongelijkwaardige kruispunten</li>
+          <li>• Kijkgedrag zijstraat links / rechts</li>
+          <li>• Gescheiden rijbaan, drempels & afbuigend</li>
         </ul>
-        <a class="btn-pdf" href="instructiemap.pdf#page=7" target="_blank">Open in PDF (p. 7)</a>
+        <button class="btn-open">Bekijk uitleg</button>
       </article>
 
-      <article class="card">
-        <h3>Afslaan & Bochten <span class="badge">p. 24–39</span></h3>
+      <article class="card" onclick="openDeck('Afslaan & Bochten', 24, 39)">
+        <h3>Afslaan & Bochten <span class="badge">16 kaarten</span></h3>
         <ul>
-          <li><strong>SRV-principe</strong><span>Spiegelen (binnen–voor–buiten–dode hoek) → Richting → Voorsorteren.</span></li>
-          <li><strong>Nacontrole</strong><span>Na het afslaan: linker- en rechterbuitenspiegel.</span></li>
-          <li><strong>Linksaf kruispunt</strong><span>Volledig: voor elkaar langs | Middenberm: om elkaar heen.</span></li>
-          <li><strong>Verkeerslichten</strong><span>Rond licht = met conflicten | Pijl = zonder conflicten.</span></li>
-          <li><strong>Bochten & versnelling</strong><span>Einde in voorruit (4/5/6), zijruit (3), haaks (2), overhaaks (1).</span></li>
+          <li>• SRV-principe & nacontrole</li>
+          <li>• Fietsstroken & verkeerslichten</li>
+          <li>• Voor/om elkaar langs & versnelling in bocht</li>
         </ul>
-        <a class="btn-pdf" href="instructiemap.pdf#page=25" target="_blank">Open in PDF (p. 25)</a>
+        <button class="btn-open">Bekijk uitleg</button>
       </article>
 
-      <article class="card">
-        <h3>Rijstroken & Regels <span class="badge">p. 40–45</span></h3>
+      <article class="card" onclick="openDeck('Rijstroken', 40, 41)">
+        <h3>Rijstroken <span class="badge">2 kaarten</span></h3>
         <ul>
-          <li><strong>Rijstroken bij afslaan</strong><span>1 of 2 rijstroken: blijf goed naast je waarnemen.</span></li>
-          <li><strong>V.O.P.'s</strong><span>Zebra: voetganger voorlaten | Kanalisatie: niet verplicht.</span></li>
-          <li><strong>Smalle doorgang</strong><span>Geen hindering? Doorrijden!</span></li>
-          <li><strong>Taal van de weg</strong><span>Bi-Be-Ko 50 | Bu-Be-Ko 80 | 60-zone | Altijd 2 sec. afstand.</span></li>
+          <li>• Linksaf & rechtsaf (1 of 2 rijstroken)</li>
         </ul>
-        <a class="btn-pdf" href="instructiemap.pdf#page=41" target="_blank">Open in PDF (p. 41)</a>
+        <button class="btn-open">Bekijk uitleg</button>
       </article>
 
-      <article class="card">
-        <h3>Inhalen & Voorbijgaan <span class="badge">p. 46–52</span></h3>
+      <article class="card" onclick="openDeck('Regels & Belijning', 42, 45)">
+        <h3>Regels & Belijning <span class="badge">4 kaarten</span></h3>
         <ul>
-          <li><strong>Auto inhalen</strong><span>2 sec. afstand als je niet inhaalt. Pas terug bij zicht in binnenspiegel.</span></li>
-          <li><strong>Fietser inhalen</strong><span>Minimaal 1,5 meter tussenruimte. Niet tripleren!</span></li>
-          <li><strong>Obstakel voorbijrijden</strong><span>Minimaal één deurlengte afstand houden.</span></li>
-          <li><strong>Inhalen verboden</strong><span>Onoverzichtelijk kruispunt, bocht, helling en bij een V.O.P.</span></li>
+          <li>• V.O.P.'s (zebra vs. kanalisatiestrepen)</li>
+          <li>• Smalle doorgang ("geen hindering = doorrijden")</li>
+          <li>• Taal van de weg & 2-secondenregel</li>
         </ul>
-        <a class="btn-pdf" href="instructiemap.pdf#page=47" target="_blank">Open in PDF (p. 47)</a>
+        <button class="btn-open">Bekijk uitleg</button>
       </article>
 
-      <article class="card">
-        <h3>Rotondes <span class="badge">p. 53–66</span></h3>
+      <article class="card" onclick="openDeck('Inhalen & Voorbijgaan', 46, 52)">
+        <h3>Inhalen & Voorbijgaan <span class="badge">7 kaarten</span></h3>
         <ul>
-          <li><strong>Minirotondes</strong><span>Let goed op: fietsers IN de voorrang vs. UIT de voorrang.</span></li>
-          <li><strong>Turborotondes</strong><span>Let op pijlen op het wegdek en kies tijdig de juiste strook.</span></li>
-          <li><strong>3- en 4-delige rotondes</strong><span>1e (rechts), 2e (1e ANWB-paal), 3e (2e paal), 4e (3e paal).</span></li>
+          <li>• Auto, fietser (1,5 m) & vrachtauto</li>
+          <li>• Obstakel (deurlengte) & inhalen verboden</li>
         </ul>
-        <a class="btn-pdf" href="instructiemap.pdf#page=54" target="_blank">Open in PDF (p. 54)</a>
+        <button class="btn-open">Bekijk uitleg</button>
       </article>
 
-      <article class="card">
-        <h3>Autowegen & Snelwegen <span class="badge">p. 67–75</span></h3>
+      <article class="card" onclick="openDeck('Minirotondes', 53, 56)">
+        <h3>Minirotondes <span class="badge">4 kaarten</span></h3>
         <ul>
-          <li><strong>Invoegen</strong><span>Kijk vooruit, maak een plannetje, pas snelheid aan. RAW pas bij invoegen.</span></li>
-          <li><strong>Uitvoegen</strong><span>600 m rechts kiezen → 300 m RAW aan → meteen uitvoegen.</span></li>
-          <li><strong>Weefstrook & spitsstrook</strong><span>Duidelijk communiceren met RAW. Let op matrixborden.</span></li>
-          <li><strong>Tapers</strong><span>Bij negatieve én positieve taper: vaak veiliger op strook 2.</span></li>
+          <li>• Fietsers IN de voorrang vs. UIT de voorrang</li>
         </ul>
-        <a class="btn-pdf" href="instructiemap.pdf#page=68" target="_blank">Open in PDF (p. 68)</a>
+        <button class="btn-open">Bekijk uitleg</button>
       </article>
 
-      <article class="card">
-        <h3>Situaties Zwolle <span class="badge">p. 76–82</span></h3>
+      <article class="card" onclick="openDeck('Rotondes & Turborotondes', 57, 66)">
+        <h3>Rotondes & Turbo <span class="badge">10 kaarten</span></h3>
         <ul>
-          <li><strong>Lijnbaan – Harm Smeengekade</strong><span>Let op de busbaan en het fietspad bij oversteken/afslaan.</span></li>
-          <li><strong>Rotonde A28 – N337</strong><span>Hattem, Zwolle-Centrum en Meppel: rustig rijden & juiste strook.</span></li>
+          <li>• Tweestrooks rotondes met/zonder pijlen</li>
+          <li>• 3- en 4-delige rotondes (ANWB-palen)</li>
         </ul>
-        <a class="btn-pdf" href="instructiemap.pdf#page=77" target="_blank">Open in PDF (p. 77)</a>
+        <button class="btn-open">Bekijk uitleg</button>
       </article>
 
-      <article class="card">
-        <h3>Bijzondere verrichtingen <span class="badge">p. 83–95</span></h3>
+      <article class="card" onclick="openDeck('Autowegen & Autosnelwegen', 67, 75)">
+        <h3>Autowegen & Snelwegen <span class="badge">9 kaarten</span></h3>
         <ul>
-          <li><strong>Hellingproef</strong><span>Flauw: voetrem | Steil: handrem + iets gas bij aangrijpingspunt.</span></li>
-          <li><strong>Recht & bocht achteruit</strong><span>3-seconden kijkprincipe. ±30 cm van de stoep, max. 6–7 km/u.</span></li>
-          <li><strong>Halve draai & steken</strong><span>Goed de ruimte benutten en continu om je heen kijken.</span></li>
-          <li><strong>In file parkeren</strong><span>Spiegel gelijk → achterbank gelijk (insturen) → 45° terugsturen.</span></li>
-          <li><strong>Inparkeren (vak)</strong><span>Vooruit: hoofd 1 vak ervoor | Achteruit: spiegel 2 vakken verder.</span></li>
+          <li>• Invoegen, uitvoegen & weefstrook</li>
+          <li>• Spitsstrook, matrixborden & tapers</li>
         </ul>
-        <a class="btn-pdf" href="instructiemap.pdf#page=84" target="_blank">Open in PDF (p. 84)</a>
+        <button class="btn-open">Bekijk uitleg</button>
+      </article>
+
+      <article class="card" onclick="openDeck('Situaties Zwolle', 76, 82)">
+        <h3>Situaties Zwolle <span class="badge">7 kaarten</span></h3>
+        <ul>
+          <li>• Lijnbaan – Harm Smeengekade</li>
+          <li>• Rotonde A28 – N337 (Hattem, Centrum, Meppel)</li>
+        </ul>
+        <button class="btn-open">Bekijk uitleg</button>
+      </article>
+
+      <article class="card" onclick="openDeck('Bijzondere verrichtingen', 83, 95)">
+        <h3>Bijzondere verrichtingen <span class="badge">13 kaarten</span></h3>
+        <ul>
+          <li>• Hellingproef, achteruit rijden & bocht</li>
+          <li>• Halve draai, steken & inparkeren (file/vak)</li>
+        </ul>
+        <button class="btn-open">Bekijk uitleg</button>
       </article>
 
     </section>
   </main>
 
+  <!-- Ingebouwde viewer -->
+  <div class="viewer" id="viewer" role="dialog" aria-modal="true">
+    <div class="viewer-top">
+      <div class="viewer-title" id="viewerTitle">Onderwerp</div>
+      <button class="btn-close" onclick="closeDeck()">Sluiten ✕</button>
+    </div>
+    <div class="viewer-body">
+      <img id="slideImg" src="" alt="Instructiekaart" />
+    </div>
+    <div class="viewer-nav">
+      <button id="prevBtn" onclick="changeSlide(-1)">← Vorige</button>
+      <span class="page-counter" id="pageCounter">1 / 1</span>
+      <button id="nextBtn" onclick="changeSlide(1)">Volgende →</button>
+    </div>
+  </div>
+
   <footer>
-    &copy; 2026 Les met Wes — Wesley Landaal (NXXT Zwolle) • Bron: Instructiemap Cat. B (dec. 2025)[cite: 1, 97]
+    &copy; 2026 Les met Wes — Wesley Landaal (NXXT Zwolle)
   </footer>
 
   <script>
@@ -295,6 +391,56 @@
       cards.forEach(card => {
         card.style.display = card.innerText.toLowerCase().includes(q) ? 'flex' : 'none';
       });
+    });
+
+    const viewer = document.getElementById('viewer');
+    const viewerTitle = document.getElementById('viewerTitle');
+    const slideImg = document.getElementById('slideImg');
+    const pageCounter = document.getElementById('pageCounter');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    let startPage = 1, endPage = 1, currentPage = 1;
+
+    function openDeck(title, start, end) {
+      viewerTitle.textContent = title;
+      startPage = start;
+      endPage = end;
+      currentPage = start;
+      updateSlide();
+      viewer.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDeck() {
+      viewer.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function changeSlide(delta) {
+      const next = currentPage + delta;
+      if (next >= startPage && next <= endPage) {
+        currentPage = next;
+        updateSlide();
+      }
+    }
+
+      function updateSlide() {
+      const fileName = String(currentPage).padStart(2, '0');
+      slideImg.src = `slides/${fileName}.jpg`;
+      const idx = currentPage - startPage + 1;
+      const total = endPage - startPage + 1;
+      pageCounter.textContent = `${idx} / ${total}`;
+      prevBtn.disabled = currentPage === startPage;
+      nextBtn.disabled = currentPage === endPage;
+    }
+
+    // Pijltjestoetsen & Escape op laptop
+    document.addEventListener('keydown', (e) => {
+      if (!viewer.classList.contains('active')) return;
+      if (e.key === 'ArrowRight') changeSlide(1);
+      if (e.key === 'ArrowLeft') changeSlide(-1);
+      if (e.key === 'Escape') closeDeck();
     });
   </script>
 </body>
